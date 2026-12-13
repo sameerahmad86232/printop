@@ -1,6 +1,8 @@
 lucide.createIcons()
 const el=id=>document.getElementById(id)
 let service=0,copies=1,files=[]
+const SHOP_UPI='8494045504-2@ybl'
+const SHOP_NAME='PrintPop'
 const names=['Documents','Photos','Photocopy']
 function choose(n){
  service=n;files=[];window.printpopJob=null;tools.hidden=true
@@ -40,27 +42,18 @@ file.onchange=()=>{
 }
 drop.ondragover=e=>e.preventDefault()
 drop.ondrop=e=>{e.preventDefault();if(e.dataTransfer.files.length){file.files=e.dataTransfer.files;file.dispatchEvent(new Event('change'))}}
-function configureUPI(){
- const current=localStorage.getItem('printpop_upi')||''
- const upi=prompt('Shop UPI ID (VPA), for example shop@upi',current)
- if(upi===null)return
- if(!/^[\\w.-]{2,256}@[\\w.-]{2,64}$/.test(upi.trim())){alert('Enter a valid UPI ID such as shop@upi');return}
- localStorage.setItem('printpop_upi',upi.trim())
- const name=prompt('Shop name shown in UPI app',localStorage.getItem('printpop_name')||'Print shop')
- if(name!==null)localStorage.setItem('printpop_name',name.trim().slice(0,50))
-}
+function configureUPI(){alert('Shop UPI is configured for station payments.')}
 function showQR(){
- const upi=localStorage.getItem('printpop_upi')
+ const upi=SHOP_UPI
  heading.innerText='Station 01'
  if(!upi){message.innerText='Shop owner: set the shop UPI ID on this device first.';actions.replaceChildren();modal.showModal();return}
- message.innerHTML='Scan this code to open PrintPop on your phone.'
- actions.replaceChildren();const link=document.createElement('a');link.href=location.href;link.textContent='Open print order page';actions.append(link);modal.showModal()
+ message.innerHTML='Station QR will be available after deployment.';actions.replaceChildren();modal.showModal()
 }
 function checkout(){
  if(!files.length){heading.innerText='Add a file first';message.innerText='Select the document or photo you want printed.';actions.replaceChildren();modal.showModal();return}
- const upi=localStorage.getItem('printpop_upi')
+ const upi=SHOP_UPI
  if(!upi){heading.innerText='UPI not set up';message.innerText='Ask the shop owner to set their UPI ID on the kiosk.';actions.replaceChildren();modal.showModal();return}
- const amount=(Number(price.innerText.replace(/[^0-9.]/g,''))||0).toFixed(2),name=localStorage.getItem('printpop_name')||'Print shop',txn='PP'+Date.now().toString(36).toUpperCase()
+ const amount=(Number(price.innerText.replace(/[^0-9.]/g,''))||0).toFixed(2),name=SHOP_NAME,txn='PP'+Date.now().toString(36).toUpperCase()
  const uri='upi://pay?pa='+encodeURIComponent(upi)+'&pn='+encodeURIComponent(name)+'&am='+amount+'&cu=INR&tn='+encodeURIComponent('PrintPop '+txn)
  heading.innerText='Pay ₹'+amount+' with UPI'
  message.innerHTML='<p>Open a UPI app and complete the payment. Then return here and submit the order. The shop owner must verify the payment manually.</p><div id="upiqr"></div><p>Order reference '+txn+'</p>'
