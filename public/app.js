@@ -25,6 +25,7 @@ function render(){
  const rate=service===1?15:color.selectedIndex?10:2
  details.innerHTML=Object.entries({Service:names[service],'Paper size':service===1?'4 × 6 in':paper.value,'Color mode':color.value,'Print sides':sides.value,Copies:copies}).map(([k,v])=>'<div class="row">'+k+'<span>'+v+'</span></div>').join('')
  price.innerText='₹'+rate*copies*(paper.value==='A3'?2:1)
+ pay.disabled=!files.length
 }
 range.oninput=paper.onchange=color.onchange=sides.onchange=render
 choose(0)
