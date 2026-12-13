@@ -1,7 +1,7 @@
 lucide.createIcons()
 const el=id=>document.getElementById(id)
 let service=0,copies=1,files=[]
-const SHOP_UPI='8494045504-2@ybl'
+const SHOP_UPI='kumargowhar5@oksbi'
 const SHOP_NAME='PrintPop'
 const names=['Documents','Photos','Photocopy']
 function choose(n){
