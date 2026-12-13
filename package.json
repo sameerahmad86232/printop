@@ -1,0 +1,25 @@
+{
+  "name": "workspace",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "node --check server.js && node --check public/app.js",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "express": "^5.3.0",
+    "lucide": "^1.91.0",
+    "multer": "^2.5.0",
+    "pdf-lib": "^1.17.1",
+    "playwright-core": "^1.66.0",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.6",
+    "stripe": "^23.3.0"
+  }
+}
