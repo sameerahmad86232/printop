@@ -1,9 +1,9 @@
 lucide.createIcons()
 const el=id=>document.getElementById(id)
-let service=0,copies=1
+let service=0,copies=1,files=[]
 const names=['Documents','Photos','Photocopy']
 function choose(n){
- service=n
+ service=n;files=[];window.printpopJob=null;tools.hidden=true
  file.value=''
  photoLabel.hidden=n!==1
  photo.selectedIndex=0
@@ -32,17 +32,39 @@ file.onchange=()=>{
  const total=selected.reduce((n,f)=>n+f.size,0)
  if(selected.length>10||total>20*1024*1024){prompt.innerText='Choose up to 10 files under 20 MB total.';return}
  prompt.innerText=selected.map(f=>f.name).join(', ')
- formats.innerText='Demo only · Files are not uploaded or printed'
+ files=selected
+ formats.innerText='Files selected · Preview is local demo only'
  tools.hidden=false
  preview.href=download.href='#'
- note.innerText='Demo preview only. Online orders and printing are not connected yet.'
+ note.innerText='UPI payment opens your payment app. The shop owner must verify payment before printing.'
 }
 drop.ondragover=e=>e.preventDefault()
 drop.ondrop=e=>{e.preventDefault();if(e.dataTransfer.files.length){file.files=e.dataTransfer.files;file.dispatchEvent(new Event('change'))}}
-function showQR(){
- const canvas=document.createElement('canvas');canvas.width=220;canvas.height=220
- const ctx=canvas.getContext('2d');ctx.fillStyle='#6741e9';ctx.fillRect(0,0,220,220);ctx.fillStyle='white';ctx.font='bold 18px Arial';ctx.textAlign='center';ctx.fillText('PrintPop',110,112);ctx.font='13px Arial';ctx.fillText('QR setup after deployment',110,138)
- heading.innerText='Station 01';message.replaceChildren(document.createTextNode('Deploy this site to create your station QR code.'));actions.replaceChildren()
- modal.showModal()
+function configureUPI(){
+ const current=localStorage.getItem('printpop_upi')||''
+ const upi=prompt('Shop UPI ID (VPA), for example shop@upi',current)
+ if(upi===null)return
+ if(!/^[\\w.-]{2,256}@[\\w.-]{2,64}$/.test(upi.trim())){alert('Enter a valid UPI ID such as shop@upi');return}
+ localStorage.setItem('printpop_upi',upi.trim())
+ const name=prompt('Shop name shown in UPI app',localStorage.getItem('printpop_name')||'Print shop')
+ if(name!==null)localStorage.setItem('printpop_name',name.trim().slice(0,50))
 }
-function checkout(){heading.innerText='Demo mode';message.innerText='Online checkout and printer service have not been connected yet.';actions.replaceChildren();modal.showModal()}
+function showQR(){
+ const upi=localStorage.getItem('printpop_upi')
+ heading.innerText='Station 01'
+ if(!upi){message.innerText='Shop owner: set the shop UPI ID on this device first.';actions.replaceChildren();modal.showModal();return}
+ message.innerHTML='Scan this code to open PrintPop on your phone.'
+ actions.replaceChildren();const link=document.createElement('a');link.href=location.href;link.textContent='Open print order page';actions.append(link);modal.showModal()
+}
+function checkout(){
+ if(!files.length){heading.innerText='Add a file first';message.innerText='Select the document or photo you want printed.';actions.replaceChildren();modal.showModal();return}
+ const upi=localStorage.getItem('printpop_upi')
+ if(!upi){heading.innerText='UPI not set up';message.innerText='Ask the shop owner to set their UPI ID on the kiosk.';actions.replaceChildren();modal.showModal();return}
+ const amount=(Number(price.innerText.replace(/[^0-9.]/g,''))||0).toFixed(2),name=localStorage.getItem('printpop_name')||'Print shop',txn='PP'+Date.now().toString(36).toUpperCase()
+ const uri='upi://pay?pa='+encodeURIComponent(upi)+'&pn='+encodeURIComponent(name)+'&am='+amount+'&cu=INR&tn='+encodeURIComponent('PrintPop '+txn)
+ heading.innerText='Pay ₹'+amount+' with UPI'
+ message.innerHTML='<p>Open a UPI app and complete the payment. Then return here and submit the order. The shop owner must verify the payment manually.</p><div id="upiqr"></div><p>Order reference '+txn+'</p>'
+ actions.replaceChildren();const pay=document.createElement('a');pay.href=uri;pay.className='pay';pay.textContent='Open UPI app';actions.append(pay)
+ const sent=document.createElement('button');sent.className='pay';sent.textContent='I paid — submit order';sent.style.marginTop='10px';sent.onclick=()=>{heading.innerText='Payment needs shop approval';message.innerText='Order '+txn+' · ₹'+amount+'. Show this order reference and payment confirmation to the shop owner. This website cannot verify the transfer automatically.';actions.replaceChildren();const copy=document.createElement('button');copy.textContent='Copy order reference';copy.onclick=()=>navigator.clipboard?.writeText(txn);actions.append(copy)};actions.append(sent);modal.showModal()
+ const make=()=>{if(window.QRCode)new QRCode(document.getElementById('upiqr'),{text:uri,width:220,height:220})};setTimeout(make,50)
+}
