@@ -1,0 +1,35 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>PrintPop • Self-service printing</title><link rel=stylesheet href="/style.css">
+<header><nav><strong><i data-lucide=printer></i>PrintPop</strong><span class=station><b></b>Station 01</span><button onclick="showQR()"><i data-lucide=qr-code></i>Station QR</button></nav></header>
+<main><h1>What are you <span>printing?<svg viewBox="0 0 200 14"><path d="M3 11Q80 -2 196 7" fill="none" stroke="#ffbf47" stroke-width="6" stroke-linecap="round"/></svg></span></h1>
+<p>Choose a service, upload your file and pay to print.</p>
+<div class=layout><section>
+<div class=services>
+<button onclick="choose(0)"><em></em>
+<svg viewBox="0 0 150 106"><g transform="rotate(-14 69 55)"><rect x="38" y="17" width="59" height="78" rx="5" fill="#9476fc"/></g><g transform="rotate(8 80 51)"><path d="M55 9H96L114 27V84Q114 90 108 90H55Q49 90 49 84V15Q49 9 55 9Z" fill="#fff"/><path d="M96 9V23Q96 27 100 27H114" fill="#bbaaff"/><path d="M62 33H82M62 45H101M62 56H101M62 67H87"/></g><path d="M23 11V27M15 19H31M123 69V81M117 75H129"/></svg>
+Documents<small>From ₹2 / page</small></button>
+<button onclick="choose(1)"><em></em>
+<svg viewBox="0 0 150 106"><g transform="rotate(-13 70 52)"><rect x="28" y="17" width="72" height="75" rx="4" fill="#fff"/><rect x="35" y="24" width="58" height="52" fill="#ff9563"/></g><g transform="rotate(10 88 50)"><rect x="51" y="11" width="75" height="81" rx="4" fill="white"/><rect x="58" y="18" width="61" height="57" fill="#9cdff8"/><circle cx="100" cy="34" r="8" fill="#ffd052"/><path d="M58 57L76 40L94 60L105 49L119 63V75H58Z" fill="#57ca91"/></g><path d="M22 7V21M15 14H29M132 74V86M126 80H138"/></svg>
+Photos<small>₹15 / photo</small></button>
+<button onclick="choose(2)"><em></em>
+<svg viewBox="0 0 150 106"><path d="M40 45V28L104 7L110 15L50 38H111V48" fill="#80ddbd"/><rect x="29" y="37" width="93" height="45" rx="8" fill="#56c8a9"/><path d="M29 55H122M44 46H57"/><circle cx="108" cy="46" r="2" fill="#222"/><rect x="43" y="64" width="65" height="11" rx="3" fill="#282437"/><path d="M51 70H99L106 96H44Z" fill="white"/><path d="M60 79H88M58 86H81M23 11V25M16 18H30M131 21V33M125 27H137"/></svg>
+Photocopy<small>From ₹2 / page</small></button></div>
+<h2 id=uploadTitle>Upload your file</h2>
+<input multiple hidden type=file id=file>
+<button class=drop id=drop onclick="file.click()"><i data-lucide=cloud-upload></i><div id=prompt></div><small id=formats></small></button>
+<div id=tools hidden><a id=preview target=_blank rel=noopener>Preview PDF</a><a id=download download="PrintPop.pdf">Download PDF</a><button onclick="choose(service)">Remove files</button></div>
+<h2>Print settings</h2>
+<div class=settings>
+<label>Color mode<select id=color><option>Black & white</option><option>Color</option></select></label>
+<label>Print sides<select id=sides><option>Single-sided</option><option>Double-sided</option></select></label>
+<label>Copies<div class=counter><button aria-label="Fewer copies" onclick="change(-1)">−</button><output id=count>1</output><button aria-label="More copies" onclick="change(1)">+</button></div></label>
+<label>Paper size<select id=paper></select></label>
+<label>Pages<input id=range placeholder="All or 1-3, 5"></label>
+<label id=photoLabel hidden>Photo layout<select id=photo><option>Full photo</option><option>6 passport</option></select></label>
+</div><p id=note></p></section>
+<aside><h2><i data-lucide=receipt-text></i>Order summary</h2>
+<div id=details></div><div class=total>Total <strong id=price></strong></div>
+<button class=pay id=pay disabled onclick="checkout()">Pay & print <i data-lucide=arrow-right></i></button>
+<footer id=mode>Demo mode · No real charges</footer>
+</aside></div></main>
+<dialog id=modal><button class=close onclick="modal.close()" aria-label=Close>×</button><h2 id=heading></h2><div id=message></div><div id=actions></div></dialog>
+<script src="/icons.js"></script><script src="/app.js"></script></html>
