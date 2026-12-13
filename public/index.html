@@ -29,7 +29,7 @@ Photocopy<small>From ₹2 / page</small></button></div>
 <aside><h2><i data-lucide=receipt-text></i>Order summary</h2>
 <div id=details></div><div class=total>Total <strong id=price></strong></div>
 <button class=pay id=pay disabled onclick="checkout()">Pay & print <i data-lucide=arrow-right></i></button>
-<footer id=mode>Demo mode · No real charges</footer>
+<footer id=mode>UPI payment · owner approval required</footer><button class=configure onclick="configureUPI()">Shop owner · Set UPI details</button>
 </aside></div></main>
-<dialog id=modal><button class=close onclick="modal.close()" aria-label=Close>×</button><h2 id=heading></h2><div id=message></div><div id=actions></div></dialog>
+<dialog id=modal><button class=close onclick="modal.close()" aria-label=Close>×</button><h2 id=heading></h2><div id=message></div><div id=actions></div></dialog><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="/icons.js"></script><script src="/app.js"></script></html>
