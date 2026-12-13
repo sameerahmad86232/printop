@@ -59,3 +59,5 @@ a{color:#6842ee;font-weight:650}#tools button{padding:7px 10px;font-size:13px}
 #note{font-size:14px}
 .settings label{min-width:0}
 @media(max-width:600px){.settings label:nth-child(3){grid-column:span 2}}
+
+.configure{display:block;margin:12px auto 0;padding:10px 14px;font-size:13px;color:#655e72;background:#fff;border:1px solid #dedce3;border-radius:10px}#upiqr{display:flex;justify-content:center;padding:14px;background:#fff}dialog #actions{display:grid;gap:10px}dialog #actions a{text-decoration:none}dialog #actions button{padding:13px}
