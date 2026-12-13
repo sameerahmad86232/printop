@@ -40,6 +40,7 @@ file.onchange=()=>{
  tools.hidden=false
  preview.href=download.href='#'
  note.innerText='Demo only: this page does not upload your file or notify the shop. Verify payment with the shop before printing.'
+ render()
 }
 drop.ondragover=e=>e.preventDefault()
 drop.ondrop=e=>{e.preventDefault();if(e.dataTransfer.files.length){file.files=e.dataTransfer.files;file.dispatchEvent(new Event('change'))}}
